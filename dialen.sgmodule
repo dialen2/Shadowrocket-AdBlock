@@ -1,7 +1,14 @@
 #!name=dialen自用模块
 #!desc=广告拦截 | 启动页净化 | 番茄小说去广告 | 白名单防误杀 | 版本 v1.1
+# 2026-11-29 修订：37 条 DOMAIN-SUFFIX,*.* 改 DOMAIN-WILDCARD；字节 open/developer/www/api 放行；HTTPDNS 拦截前置
 
 [Rule]
+# --- HTTPDNS 拦截（必须早于下方 DIRECT 白名单）---
+DOMAIN,httpdns.bcelive.com,REJECT
+DOMAIN,scs.openspeech.cn,REJECT
+DOMAIN,e6858.e19.s.tl88.net,REJECT
+DOMAIN,httpdns.c.cdnhwc2.com,REJECT
+DOMAIN,opencdnpddvod2.jomodns.com,REJECT
 # --- 白名单(放行, 优先级最高) ---
 DOMAIN,skynet.bilivideo.com,DIRECT
 DOMAIN,shark.dianping.com,DIRECT
@@ -746,7 +753,6 @@ DOMAIN,hmma.baidu.com,REJECT
 DOMAIN,hotupgrade.hpplay.cn,REJECT
 DOMAIN,houyi.kkmh.com,REJECT
 DOMAIN,hpplay.cdn.cibn.cc,REJECT
-DOMAIN,httpdns.bcelive.com,REJECT
 DOMAIN,httpdns.ocloud.oppomobile.com,REJECT
 DOMAIN,hugelog.fcbox.com,REJECT
 DOMAIN,huichuan-mc.sm.cn,REJECT
@@ -1009,7 +1015,6 @@ DOMAIN,saas.hpplay.cn,REJECT
 DOMAIN,samsung-com.112.2o7.net,REJECT
 DOMAIN,samsungads.com,REJECT
 DOMAIN,saxysec.com,REJECT
-DOMAIN,scs.openspeech.cn,REJECT
 DOMAIN,sdk-ab-config.qquanquan.com,REJECT
 DOMAIN,sdk-cache.video.ptqy.gitv.tv,REJECT
 DOMAIN,sdk.1rtb.net,REJECT
@@ -1437,7 +1442,6 @@ DOMAIN,blackhole.m.jd.com.gslb.qianxun.com,REJECT
 DOMAIN,click.union.jd.com,REJECT
 DOMAIN,d.image.i4.cn.cdn20.com.chnc.cloudcsp.com,REJECT
 DOMAIN,e.ximalaya.com,REJECT
-DOMAIN,e6858.e19.s.tl88.net,REJECT
 DOMAIN,et.tanx.com,REJECT
 DOMAIN,float.jd.com,REJECT
 DOMAIN,g-page-h2-cloudcsp007.gslb.ygc007.cloudcsp.com,REJECT
@@ -1575,7 +1579,6 @@ DOMAIN,httpdns-api.aliyuncs.com,REJECT
 DOMAIN,httpdns-sc.aliyuncs.com,REJECT
 DOMAIN,httpdns.alicdn.com,REJECT
 DOMAIN,httpdns.baidubce.com,REJECT
-DOMAIN,httpdns.c.cdnhwc2.com,REJECT
 DOMAIN,httpdns.calorietech.com,REJECT
 DOMAIN,httpdns.push.oppomobile.com,REJECT
 DOMAIN,httpdns.volcengineapi.com,REJECT
@@ -1767,7 +1770,6 @@ DOMAIN,adashx.ut.dingtalk.com,REJECT
 DOMAIN,v6-adashx.ut.cainiao.com,REJECT
 DOMAIN,api-access.pangolin-sdk-toutiao.com.queniuyk.com,REJECT
 DOMAIN,opencdnpddpic2.cdn.vsjwtcdn.com,REJECT
-DOMAIN,opencdnpddvod2.jomodns.com,REJECT
 DOMAIN,is.snssdk.com.queniukw.com,REJECT
 DOMAIN,o2o-ad-dev.oss-cn-shanghai.aliyuncs.com,REJECT
 DOMAIN,4pn.cn,REJECT
@@ -4021,7 +4023,7 @@ DOMAIN-SUFFIX,adfunlink.com,REJECT
 DOMAIN-SUFFIX,takuad.com,REJECT
 DOMAIN-SUFFIX,chinaliftoff.io,REJECT
 DOMAIN-SUFFIX,admobile.top,REJECT
-DOMAIN-SUFFIX,admobile.*,REJECT
+DOMAIN-WILDCARD,admobile.*,REJECT
 URL-REGEX,ggx[^\/]*\.miguvideo\.com(?![\w.-]),REJECT
 URL-REGEX,[^\/]*\-0\.m\.ctrmi\.cn(?![\w.-]),REJECT
 URL-REGEX,tnc[^\/]*\-[^\/]*\.zijieapi\.com(?![\w.-]),REJECT
@@ -4043,10 +4045,10 @@ DOMAIN-SUFFIX,dahhxxttxs.com,REJECT
 DOMAIN-SUFFIX,ahdohpiechei.com,REJECT
 URL-REGEX,ad\-[^\/]*\.com(?![\w.-]),REJECT
 URL-REGEX,ad\-[^\/]*\.net(?![\w.-]),REJECT
-DOMAIN-SUFFIX,ad.*,REJECT
+DOMAIN-WILDCARD,ad.*,REJECT
 URL-REGEX,ad\-[^\/]*(?![\w.-]),REJECT
 URL-REGEX,ad\.[^\/]*(?![\w.-]),REJECT
-DOMAIN-SUFFIX,ads.*,REJECT
+DOMAIN-WILDCARD,ads.*,REJECT
 URL-REGEX,ads\-[^\/]*(?![\w.-]),REJECT
 URL-REGEX,ads\.[^\/]*(?![\w.-]),REJECT
 URL-REGEX,adx\-[^\/]*\.ubixioe\.com(?![\w.-]),REJECT
@@ -4069,38 +4071,38 @@ DOMAIN-SUFFIX,inkuai.com,REJECT
 DOMAIN-SUFFIX,uyunad.com,REJECT
 DOMAIN-SUFFIX,beacon.com,REJECT
 DOMAIN-SUFFIX,adukwai.com,REJECT
-DOMAIN-SUFFIX,admarvel.*,REJECT
-DOMAIN-SUFFIX,admaster.*,REJECT
-DOMAIN-SUFFIX,adsage.*,REJECT
-DOMAIN-SUFFIX,adsensor.*,REJECT
-DOMAIN-SUFFIX,adsmogo.*,REJECT
-DOMAIN-SUFFIX,adsrvmedia.*,REJECT
-DOMAIN-SUFFIX,adsserving.*,REJECT
-DOMAIN-SUFFIX,adsystem.*,REJECT
-DOMAIN-SUFFIX,adwords.*,REJECT
-DOMAIN-SUFFIX,applovin.*,REJECT
-DOMAIN-SUFFIX,appsflyer.*,REJECT
-DOMAIN-SUFFIX,domob.*,REJECT
-DOMAIN-SUFFIX,duomeng.*,REJECT
-DOMAIN-SUFFIX,dwtrack.*,REJECT
-DOMAIN-SUFFIX,guanggao.*,REJECT
-DOMAIN-SUFFIX,omgmta.*,REJECT
-DOMAIN-SUFFIX,omniture.*,REJECT
-DOMAIN-SUFFIX,openx.*,REJECT
-DOMAIN-SUFFIX,pangolin-sdk.*,REJECT
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.*,REJECT
-DOMAIN-SUFFIX,partnerad.*,REJECT
-DOMAIN-SUFFIX,pglstatp-toutiao.*,REJECT
-DOMAIN-SUFFIX,pingfore.*,REJECT
-DOMAIN-SUFFIX,supersonicads.*,REJECT
-DOMAIN-SUFFIX,wlmonitor.*,REJECT
-DOMAIN-SUFFIX,zjtoolbar.*,REJECT
-DOMAIN-SUFFIX,pangolin-dsp-toutiao.*,REJECT
-DOMAIN-SUFFIX,miaozhen.*,REJECT
-DOMAIN-SUFFIX,ad.alibabacorp.*,REJECT
-DOMAIN-SUFFIX,tianmu.*,REJECT
+DOMAIN-WILDCARD,admarvel.*,REJECT
+DOMAIN-WILDCARD,admaster.*,REJECT
+DOMAIN-WILDCARD,adsage.*,REJECT
+DOMAIN-WILDCARD,adsensor.*,REJECT
+DOMAIN-WILDCARD,adsmogo.*,REJECT
+DOMAIN-WILDCARD,adsrvmedia.*,REJECT
+DOMAIN-WILDCARD,adsserving.*,REJECT
+DOMAIN-WILDCARD,adsystem.*,REJECT
+DOMAIN-WILDCARD,adwords.*,REJECT
+DOMAIN-WILDCARD,applovin.*,REJECT
+DOMAIN-WILDCARD,appsflyer.*,REJECT
+DOMAIN-WILDCARD,domob.*,REJECT
+DOMAIN-WILDCARD,duomeng.*,REJECT
+DOMAIN-WILDCARD,dwtrack.*,REJECT
+DOMAIN-WILDCARD,guanggao.*,REJECT
+DOMAIN-WILDCARD,omgmta.*,REJECT
+DOMAIN-WILDCARD,omniture.*,REJECT
+DOMAIN-WILDCARD,openx.*,REJECT
+DOMAIN-WILDCARD,pangolin-sdk.*,REJECT
+DOMAIN-WILDCARD,pangolin-sdk-toutiao.*,REJECT
+DOMAIN-WILDCARD,partnerad.*,REJECT
+DOMAIN-WILDCARD,pglstatp-toutiao.*,REJECT
+DOMAIN-WILDCARD,pingfore.*,REJECT
+DOMAIN-WILDCARD,supersonicads.*,REJECT
+DOMAIN-WILDCARD,wlmonitor.*,REJECT
+DOMAIN-WILDCARD,zjtoolbar.*,REJECT
+DOMAIN-WILDCARD,pangolin-dsp-toutiao.*,REJECT
+DOMAIN-WILDCARD,miaozhen.*,REJECT
+DOMAIN-WILDCARD,ad.alibabacorp.*,REJECT
+DOMAIN-WILDCARD,tianmu.*,REJECT
 DOMAIN-SUFFIX,yingt.asia,REJECT
-DOMAIN-SUFFIX,ad.tengine.*,REJECT
+DOMAIN-WILDCARD,ad.tengine.*,REJECT
 URL-REGEX,tao\.ad\.cn\.[^\/]*(?![\w.-]),REJECT
 URL-REGEX,h\-adashx\.ut\.[^\/]*(?![\w.-]),REJECT
 URL-REGEX,h\-adashx4bc\.ut\.[^\/]*(?![\w.-]),REJECT
@@ -4108,7 +4110,7 @@ URL-REGEX,h\-adashx\-internal\-v6\.ut\.[^\/]*(?![\w.-]),REJECT
 URL-REGEX,adashx4yt\.m\.taobao\.[^\/]*(?![\w.-]),REJECT
 URL-REGEX,adashx\.ut\.[^\/]*(?![\w.-]),REJECT
 URL-REGEX,webcast\-open\.douyin\.[^\/]*(?![\w.-]),REJECT
-DOMAIN-SUFFIX,voiceads.*,REJECT
+DOMAIN-WILDCARD,voiceads.*,REJECT
 DOMAIN-SUFFIX,zhiyan.tencent-cloud.net,REJECT
 DOMAIN-SUFFIX,tanx.com,REJECT
 DOMAIN-SUFFIX,mmstat.com,REJECT
@@ -4120,7 +4122,7 @@ DOMAIN-SUFFIX,queniubl.com.v3.tushuokeji.net,REJECT
 URL-REGEX,cainiao\-app\-logs\.[^\/]*(?![\w.-]),REJECT
 URL-REGEX,popunify\-public\-dualstack\.[^\/]*(?![\w.-]),REJECT
 DOMAIN-SUFFIX,bytedance.com.queniurc.com,REJECT
-DOMAIN-SUFFIX,adkwai.*,REJECT
+DOMAIN-WILDCARD,adkwai.*,REJECT
 URL-REGEX,[^\/]*ad\.qznovelvod\.com(?![\w.-]),REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
@@ -4157,7 +4159,7 @@ DOMAIN-SUFFIX,log.mgtv.com,REJECT
 DOMAIN-SUFFIX,aaa.mgtv.com,REJECT
 DOMAIN-SUFFIX,bjmxy.net,REJECT
 DOMAIN-SUFFIX,cjjd14.com,REJECT
-DOMAIN-SUFFIX,smaato.*,REJECT
+DOMAIN-WILDCARD,smaato.*,REJECT
 DOMAIN-SUFFIX,statisticslinks.com,REJECT
 URL-REGEX,pangolin\-sdk\.[^\/]*(?![\w.-]),REJECT
 URL-REGEX,pangolin\-sdk\-toutiao\.[^\/]*(?![\w.-]),REJECT
@@ -5044,6 +5046,10 @@ DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,byteorge.com,REJECT
 DOMAIN-SUFFIX,bytegoofy.com,REJECT
+DOMAIN-SUFFIX,open.bytedance.com,DIRECT
+DOMAIN-SUFFIX,developer.bytedance.com,DIRECT
+DOMAIN-SUFFIX,www.bytedance.com,DIRECT
+DOMAIN-SUFFIX,api.bytedance.com,DIRECT
 DOMAIN-SUFFIX,bytedance.com,REJECT
 IP-CIDR,49.71.37.101/32,REJECT,no-resolve
 IP-CIDR,117.71.105.23/32,REJECT,no-resolve
