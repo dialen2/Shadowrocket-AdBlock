@@ -1,3 +1,4 @@
+#!url=https://raw.githubusercontent.com/dialen2/Shadowrocket-AdBlock/main/dialen.sgmodule
 #!name=dialen自用模块
 #!desc=广告拦截 | 启动页净化 | 番茄小说去广告 | 白名单防误杀 | 版本 v1.1
 # 2026-11-29 修订：37 条 DOMAIN-SUFFIX,*.* 改 DOMAIN-WILDCARD；字节 open/developer/www/api 放行；HTTPDNS 拦截前置
