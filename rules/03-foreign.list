@@ -1,0 +1,4 @@
+# dialen rule set (generated 2026-11-29)
+DOMAIN,ocsp.apple.com
+DOMAIN-SUFFIX,testflight.apple.com
+DOMAIN,amp-api.apps.apple.com
